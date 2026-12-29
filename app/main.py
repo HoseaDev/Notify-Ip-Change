@@ -25,7 +25,6 @@ STATE_FILE = DATA_DIR / "last_ip.txt"                # 上一次记录的 IP
 # 查公网 IP 的网站，每轮从不同位置开始依次问，凑够 CONFIRM 个一致就停
 SOURCES = [
     "http://ip.3322.net",
-    "https://myip.ipip.net",
     "http://ddns.oray.com/checkip",
     "https://checkip.amazonaws.com",
     "http://ifconfig.me/ip",
