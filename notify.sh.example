@@ -1,0 +1,15 @@
+#!/bin/sh
+# IP 变动时程序会执行这个脚本，新 IP 通过 $1 传进来。
+# 用法：cp notify.sh.example notify.sh，然后把下面的地址换成你自己的。
+# 一行一个接口，GET / POST 都可以，把 IP 的位置写成 ${IP}。
+# 任何一行失败（连不上或返回 4xx/5xx）脚本就停下，程序 10 秒后重新执行整个脚本。
+# 手动测试：sh notify.sh 1.2.3.4
+set -e
+IP=$1
+C="curl -sS -m 10 --fail-with-body -w \n"
+
+# GET 的例子：
+$C "https://example.com/api/update_ip?ip=${IP}&key=YOUR_KEY"
+
+# POST 的例子：
+# $C -X POST "https://example.com/api/update_ip" -H "Content-Type: application/json" -d "{\"ip\":\"${IP}\"}"

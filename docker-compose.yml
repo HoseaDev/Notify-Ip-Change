@@ -1,0 +1,18 @@
+services:
+  notify-ip-change:
+    build: .
+    container_name: notify-ip-change
+    restart: always
+    env_file: .env
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:8900:8000"   # 只在本机开放，查看状态 / 手动推送
+    volumes:
+      - ./logs:/app/logs        # 日志，按天切分
+      - ./data:/app/data        # 记录上次通知的 IP
+      - ./notify.sh:/app/notify.sh:ro   # IP 变动时执行的通知脚本
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
